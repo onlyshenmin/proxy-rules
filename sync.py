@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync MetaCubeX + Anti-AD upstream rulesets into Mihomo (.mrs), QX (.list), and Loon (.list)."""
+"""Sync MetaCubeX + Anti-AD upstream rulesets into Clash (.mrs), QX (.list), and Loon (.list)."""
 import datetime
 import ipaddress
 import os
@@ -7,7 +7,7 @@ import sys
 import urllib.request
 
 DIST_DIR = os.environ.get("DIST_DIR", "dist")
-MIHOMO_DIR = os.path.join(DIST_DIR, "mihomo")
+CLASH_DIR = os.path.join(DIST_DIR, "clash")
 QX_DIR = os.path.join(DIST_DIR, "qx")
 LOON_DIR = os.path.join(DIST_DIR, "loon")
 
@@ -15,8 +15,8 @@ MCX_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo"
 ANTI_AD_MRS = "https://raw.githubusercontent.com/privacy-protection-tools/anti-ad.github.io/master/docs/mihomo.mrs"
 ANTI_AD_DOMAINS = "https://anti-ad.net/domains.txt"
 
-# 16 Mihomo / Stash binary .mrs rulesets
-MIHOMO_TASKS = [
+# 16 Clash / Stash binary .mrs rulesets
+CLASH_TASKS = [
     ("private.mrs", f"{MCX_BASE}/geosite/private.mrs"),
     ("private-ip.mrs", f"{MCX_BASE}/geoip/private.mrs"),
     ("anti-ad.mrs", ANTI_AD_MRS),
@@ -138,23 +138,23 @@ def convert_ip(raw: str) -> tuple[str | None, str | None]:
 
 
 def main() -> int:
-    os.makedirs(MIHOMO_DIR, exist_ok=True)
+    os.makedirs(CLASH_DIR, exist_ok=True)
     os.makedirs(QX_DIR, exist_ok=True)
     os.makedirs(LOON_DIR, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     failed = 0
 
-    for filename, url in MIHOMO_TASKS:
+    for filename, url in CLASH_TASKS:
         try:
             data = fetch_bytes(url)
             if len(data) < 32:
                 raise RuntimeError(f"response too small ({len(data)} bytes)")
-            with open(os.path.join(MIHOMO_DIR, filename), "wb") as f:
+            with open(os.path.join(CLASH_DIR, filename), "wb") as f:
                 f.write(data)
-            print(f"[OK] mihomo/{filename:22s} {len(data):>9d} bytes")
+            print(f"[OK] clash/{filename:22s} {len(data):>9d} bytes")
         except Exception as e:
             failed += 1
-            print(f"[ERR] mihomo/{filename}: {e}", file=sys.stderr)
+            print(f"[ERR] clash/{filename}: {e}", file=sys.stderr)
 
     for filename, policy, sources, qx_extras, loon_extras in TEXT_TASKS:
         qx_seen: set[str] = set()

@@ -8,7 +8,7 @@ import urllib.request
 
 DIST_DIR = os.environ.get("DIST_DIR", "dist")
 CLASH_DIR = os.path.join(DIST_DIR, "clash")
-QX_DIR = os.path.join(DIST_DIR, "qx")
+QX_DIR = os.path.join(DIST_DIR, "quantumultx")
 LOON_DIR = os.path.join(DIST_DIR, "loon")
 
 MCX_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo"
@@ -35,49 +35,49 @@ CLASH_TASKS = [
     ("cn-ip.mrs", f"{MCX_BASE}/geoip/cn.mrs"),
 ]
 
-# 13 Quantumult X & Loon text .list rulesets
+# 13 Quantumult X & Loon text .list rulesets (pure lowercase filenames)
 # (filename, qx_default_policy, sources, qx_extras, loon_extras)
 TEXT_TASKS = [
-    ("Lan.list", "direct", [
+    ("lan.list", "direct", [
         ("domain", f"{MCX_BASE}/geosite/private.list"),
         ("ip", f"{MCX_BASE}/geoip/private.list"),
     ], [], []),
-    ("AntiAD.list", "reject", [
+    ("anti-ad.list", "reject", [
         ("plain_domain", ANTI_AD_DOMAINS),
     ], [], []),
-    ("AI.list", "proxy", [
+    ("ai.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/category-ai-!cn.list"),
     ], [], []),
-    ("Apple.list", "proxy", [
+    ("apple.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/apple.list"),
     ], ["ip-cidr, 17.0.0.0/8, proxy"], ["IP-CIDR,17.0.0.0/8,no-resolve"]),
-    ("YouTube.list", "proxy", [
+    ("youtube.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/youtube.list"),
     ], [], []),
-    ("Google.list", "proxy", [
+    ("google.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/google.list"),
         ("ip", f"{MCX_BASE}/geoip/google.list"),
     ], [], []),
-    ("Microsoft.list", "proxy", [
+    ("microsoft.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/microsoft.list"),
     ], [], []),
-    ("GitHub.list", "proxy", [
+    ("github.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/github.list"),
     ], [], []),
-    ("Docker.list", "proxy", [
+    ("docker.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/docker.list"),
     ], [], []),
-    ("PayPal.list", "proxy", [
+    ("paypal.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/paypal.list"),
     ], [], []),
-    ("GFW.list", "proxy", [
+    ("gfw.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/gfw.list"),
     ], [], []),
-    ("China.list", "direct", [
+    ("china.list", "direct", [
         ("domain", f"{MCX_BASE}/geosite/cn.list"),
         ("ip", f"{MCX_BASE}/geoip/cn.list"),
     ], [], []),
-    ("Global.list", "proxy", [
+    ("global.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/geolocation-!cn.list"),
     ], [], []),
 ]

@@ -10,6 +10,7 @@ DIST_DIR = os.environ.get("DIST_DIR", "dist")
 CLASH_DIR = os.path.join(DIST_DIR, "clash")
 QX_DIR = os.path.join(DIST_DIR, "quantumultx")
 LOON_DIR = os.path.join(DIST_DIR, "loon")
+ADGUARD_DIR = os.path.join(DIST_DIR, "adguard")
 
 MCX_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo"
 ANTI_AD_MRS = "https://raw.githubusercontent.com/privacy-protection-tools/anti-ad.github.io/master/docs/mihomo.mrs"
@@ -141,6 +142,7 @@ def main() -> int:
     os.makedirs(CLASH_DIR, exist_ok=True)
     os.makedirs(QX_DIR, exist_ok=True)
     os.makedirs(LOON_DIR, exist_ok=True)
+    os.makedirs(ADGUARD_DIR, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     failed = 0
 
@@ -207,6 +209,28 @@ def main() -> int:
         except Exception as e:
             failed += 1
             print(f"[ERR] {filename}: {e}", file=sys.stderr)
+
+    # AdGuardHome DNS filter (||domain^) from Anti-AD
+    try:
+        adg_seen: set[str] = set()
+        adg_rules: list[str] = []
+        for line in fetch_bytes(ANTI_AD_DOMAINS).decode("utf-8", errors="ignore").splitlines():
+            s = line.strip()
+            if not s or s.startswith("#") or s.startswith(";") or "*" in s:
+                continue
+            rule = f"||{s}^"
+            if rule not in adg_seen:
+                adg_seen.add(rule)
+                adg_rules.append(rule)
+        if not adg_rules:
+            raise RuntimeError("empty ruleset generated for adguard/anti-ad.txt")
+        with open(os.path.join(ADGUARD_DIR, "anti-ad.txt"), "w", encoding="utf-8") as f:
+            f.write(f"! Title: anti-ad (AdGuardHome)\n! Updated: {now}\n! Total: {len(adg_rules)}\n")
+            f.write("\n".join(adg_rules) + "\n")
+        print(f"[OK] adguard/anti-ad.txt    {len(adg_rules):>7d} rules")
+    except Exception as e:
+        failed += 1
+        print(f"[ERR] adguard/anti-ad.txt: {e}", file=sys.stderr)
 
     return 1 if failed else 0
 

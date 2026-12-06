@@ -30,6 +30,7 @@ CLASH_TASKS = [
     ("github.mrs", f"{MCX_BASE}/geosite/github.mrs"),
     ("docker.mrs", f"{MCX_BASE}/geosite/docker.mrs"),
     ("paypal.mrs", f"{MCX_BASE}/geosite/paypal.mrs"),
+    ("oracle.mrs", f"{MCX_BASE}/geosite/oracle.mrs"),
     ("cn.mrs", f"{MCX_BASE}/geosite/cn.mrs"),
     ("gfw.mrs", f"{MCX_BASE}/geosite/gfw.mrs"),
     ("geolocation-!cn.mrs", f"{MCX_BASE}/geosite/geolocation-!cn.mrs"),
@@ -70,6 +71,9 @@ TEXT_TASKS = [
     ], [], []),
     ("paypal.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/paypal.list"),
+    ], [], []),
+    ("oracle.list", "proxy", [
+        ("domain", f"{MCX_BASE}/geosite/oracle.list"),
     ], [], []),
     ("gfw.list", "proxy", [
         ("domain", f"{MCX_BASE}/geosite/gfw.list"),

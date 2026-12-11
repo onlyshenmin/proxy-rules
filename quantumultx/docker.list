@@ -1,0 +1,7 @@
+# docker.list | QX | policy: proxy | updated: 2026-12-11 21:57:41 UTC | total: 6
+host, docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com, proxy
+host, docker-pinata-support.s3.amazonaws.com, proxy
+host-suffix, compose-spec.io, proxy
+host-suffix, docker.com, proxy
+host-suffix, docker.io, proxy
+host-suffix, dockerstatic.com, proxy
